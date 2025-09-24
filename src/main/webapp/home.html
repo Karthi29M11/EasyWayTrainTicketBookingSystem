@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Sidebar with Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #234567;
+      color: #ffffff;
+      display: flex;
+    }
+
+    .side-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 60px;
+      background-color: #1c334b;
+      transition: width 0.3s ease;
+      z-index: 1000;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-top: 10px;
+    }
+
+    .side-navbar:hover {
+      width: 220px;
+    }
+
+    .side-navbar a,
+    .dropdown > button {
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      font-weight: bold;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .side-navbar a i,
+    .dropdown > button i {
+      min-width: 25px;
+      font-size: 20px;
+    }
+
+    .side-navbar span {
+      margin-left: 12px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .side-navbar:hover span {
+      opacity: 1;
+    }
+
+    .side-navbar a:hover,
+    .dropdown > button:hover {
+      background-color: #2e4c6d;
+      color:skyblue;
+    }
+
+    .thiru {
+      width: 80%;
+      max-width: 200px;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .dropdown {
+      position: relative;
+      width: 100%;
+    }
+
+    .dropdown-content {
+      display: none;
+      flex-direction: column;
+      background-color: #2a4a66;
+      padding-left: 40px;
+    }
+
+    .dropdown.active .dropdown-content {
+      display: flex;
+    }
+
+    .main-content {
+      margin-left: 60px;
+      transition: margin-left 0.3s ease;
+      padding: 20px;
+      width: calc(100% - 60px);
+      background-color: transparent;
+    }
+
+    .side-navbar:hover ~ .main-content {
+      margin-left: 220px;
+      width: calc(100% - 220px);
+    }
+
+    header {
+      background-color:#23405d;;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      color:white;
+      font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      margin: 0px ;
+      font-size: 24px;
+      padding-left: 400px;
+    }
+
+    .login-btn {
+      color: white;
+      background-color: #27ae60;
+      padding: 10px 18px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #184a2c;
+    }
+
+    .hero {
+      background-image: url('https://media1.giphy.com/media/14sIASsr4noLug/giphy.gif');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin: 0;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin: 10px 0 20px;
+      text-shadow: 1px 1px 3px black;
+    }
+
+    .btn {
+      background-color: #27ae60;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #219150;
+    }
+
+    .container {
+      padding: 2rem;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li::before {
+      content: "✔ ";
+      margin-right: 8px;
+      color: #27ae60;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #102739;
+      color: white;
+      margin-top: 2rem;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <nav class="side-navbar">
+    <a><img class="thiru" src="https://i.ibb.co/Q35440tP/logo-3-removebg-preview.png" alt="Logo"></a>
+    
+    <a href="home.html"><i class="fas fa-home"></i><span> Home</span></a>
+
+    <div class="dropdown">
+      <button><i class="fas fa-ticket-alt"></i><span> Tickets ▾</span></button>
+      <div class="dropdown-content">
+        <a href="reservationforexpress.html"><i class="fas fa-ticket-alt"></i> Express Ticket</a>
+        <a href="reservationforlocal.html"><i class="fas fa-subway"></i> Suburban Tickets</a>
+        <a href="platformbooking.html"><i class="fas fa-door-open"></i> Platform Tickets</a>
+        
+      </div>
+    </div>
+
+    <div class="dropdown">
+      
+      <a href="mybooking.html"><i class="fas fa-envelope"></i><span> My Bookings</span></a>
+
+      <a href="trainschedule.html"><i class="fas fa-calendar-week"></i><span> Train Schedule</span></a>
+
+      <a href=help&support.html><i class="fas fa-headset"></i><span> Help & Support</span></a>
+
+      <a href="settings.html"><i class="fas fa-cog"></i><span> Setting</span></a>
+
+      <a href="#"><i class="fas fa-share"></i><span> Share App</span></a>
+
+      <a href="aboutus.html"><i class="fas fa-info-circle"></i><span> About Us</span></a>
+      
+   
+      
+    </div>
+
+    
+  </nav>
+
+  <main class="main-content">
+    <header>
+      <h1 class="red">Easy Way Train Ticket Booking System</h1>
+      <a href="login.html" class="login-btn"><i class="fas fa-user"></i> Login</a>
+    </header>
+
+    <section class="hero">
+      <h1>Plan Your Journey Today</h1>
+      <p>Search, book, and manage your train tickets with ease</p>
+      <a href="reservationforexpress.html" class="btn">Book Now</a>
+    </section>
+
+    <div class="container">
+      <h2>Welcome To Easy Way To Train Booking System</h2>
+      <p>Experience fast and secure train ticket booking with real-time schedule updates and easy cancellations.</p>
+      <h3>Why Choose Us?</h3>
+      <ul>
+        <li>Easy-to-use booking interface.</li>
+        <li>Real-time train schedule updates.</li>
+        <li>Secure payment options.</li>
+        <li>Hassle-free ticket cancellations.</li>
+        <li>24/7 customer support.</li>
+      </ul>
+    </div>
+
+    <footer>
+      &copy; 2025 Easy Way To Railway Booking System, For Suburban Trains!
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.dropdown > button').forEach(button => {
+      button.addEventListener('click', () => {
+        const parent = button.parentElement;
+        parent.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chennai Local Train Reservation</title>
+    <link rel="website icon" type="png" href="logo_train-removebg-preview.png">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("https://thumbs.dreamstime.com/b/people-buying-train-ticket-vector-illustration-kiosk-40847491.jpg") no-repeat center center/cover;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: rgb(6, 249, 71);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn-group button {
+            width: 45%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #payment-screen {
+            display: none;
+            background: #fff;
+            border: 2px solidrgb(1, 1, 1);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        #payment-screen img {
+            margin-top: 10px;
+        }
+        #countdown {
+            font-size: 2em;
+            margin-top: 20px;
+        }
+        #confirmation-modal {
+            display: none;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            margin-top: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+        #confirmation-modal h4 {
+            color: green;
+        }
+        #confirmation-modal p {
+            margin: 10px 0;
+        }
+        /* New style for hover effect and success tick */
+       .success-tick {
+    font-size: 40px;
+    color: green;
+    display: inline-block;
+    margin-top: 20px;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.4s ease;
+}
+.success-tick.show {
+    opacity: 1;
+    transform: scale(1.5);
+}
+.success-tick:hover {
+    transform: scale(1.8) rotate(10deg);
+}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Reservation for Local Trains</h1>
+    <form id="platform-form">
+        <input type="text" hidden value="JohnDoe" id="username" disabled>
+        <label>Select Station:</label>
+        <select id="station" required>
+            <option value="">Select Station</option>
+            <option>Chennai Central</option>
+            <option>Park Town</option>
+            <option>Beach</option>
+            <option>Chennai Egmore</option>
+            <option>Mambalam</option>
+            <option>Guindy</option>
+            <option>Tambaram</option>
+        </select>
+
+        <label>Number of Persons:</label>
+        <select id="num-persons" required>
+            <option value="">Select Persons</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+        </select>
+
+        <label>Total Fare:</label>
+        <input type="text" id="fare" readonly>
+
+        <div class="btn-group">
+            <button type="submit">Book Ticket</button>
+            <button type="reset">Reset</button>
+        </div>
+    </form>
+
+    <!-- Payment Screen -->
+    <div id="payment-screen">
+        <h3>Processing Payment</h3>
+        <img src="https://i.ibb.co/1ttkyPHS/payment.jpg" alt="Payment" width="150">
+        <p>Processing payment, please wait...</p>
+        <div id="countdown">5</div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal">
+        <h4>Ticket Confirmed</h4>
+        <p id="booking-id"></p>
+        <p id="ticket-details"></p>
+        <!-- Success Tick Icon -->
+        <div class="success-tick" id="success-tick">✔</div>
+    </div>
+</div>
+
+<script>
+    // Calculate Fare when the number of persons is selected
+    $('#num-persons').on('change', function () {
+        const persons = parseInt($(this).val()) || 0;
+        $('#fare').val('₹' + (persons * 10)); // Example fare per person
+    });
+
+    // Handle ticket booking process
+    $('#platform-form').on('submit', function (e) {
+        e.preventDefault();
+
+        const station = $('#station').val();
+        const persons = parseInt($('#num-persons').val());
+        const fare = persons * 10;
+        const bookingId = 'PT' + Math.floor(Math.random() * 1000000);
+        const username = $('#username').val();
+
+        if (!station || !persons) {
+            Swal.fire("Error", "Please fill all fields", "error");
+            return;
+        }
+
+        // Show payment screen
+        $('#platform-form').hide();
+        $('#payment-screen').show();
+
+        // Countdown before confirmation
+        let countdown = 5;
+        const countdownInterval = setInterval(function () {
+            $('#countdown').text(countdown);
+            countdown--;
+            if (countdown < 0) {
+                clearInterval(countdownInterval);
+
+                // Show confirmation modal
+                $('#payment-screen').hide();
+                $('#confirmation-modal').show();
+                $('#booking-id').text('Booking ID: ' + bookingId);
+                $('#ticket-details').html(`Station: ${station}<br>Persons: ${persons}<br>Total Fare: ₹${fare}`);
+
+                // Show success tick with hover effect
+                $('#success-tick').addClass('show');
+
+                // Generate and download PDF ticket
+                generatePDF(bookingId, station, persons, fare);
+            }
+        }, 1000); // Update countdown every second
+    });
+
+    // Function to generate and automatically download the PDF
+    function generatePDF(bookingId, station, persons, fare) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.text('Train Ticket', 20, 20);
+        doc.text('Booking ID: ' + bookingId, 20, 30);
+        doc.text('Station: ' + station, 20, 40);
+        doc.text('Persons: ' + persons, 20, 50);
+        doc.text('Total Fare: ₹' + fare, 20, 60);
+
+        // Trigger automatic PDF download
+        doc.save('Train_Ticket_' + bookingId + '.pdf');
+    }
+</script>
+</body>
+</html>

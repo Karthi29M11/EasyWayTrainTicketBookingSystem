@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu Train Schedule | Southern Railways</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #234567;
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.logo img {
+    height: 60px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    padding-left: 475px;
+}
+
+.logo p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 0.3rem;
+    width: 100%;
+}
+
+main {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.controls {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.tab-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tab-btn {
+    padding: 0.7rem 1.5rem;
+    background-color: #e9ecef;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    background-color: #234567;
+    color: white;
+}
+
+.filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+select, button {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: white;
+}
+
+button {
+    background-color:#234567;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 500;
+}
+
+button:hover {
+    background-color: #234567;
+}
+
+#search-btn {
+    flex: 1;
+}
+
+#reset-btn {
+    background-color:#218838;
+    flex: 1;
+}
+
+#reset-btn:hover {
+    background-color:green;
+}
+
+.schedule-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+.loading {
+    padding: 2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #0056a6;
+    display: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    position: sticky;
+    top: 0;
+}
+
+tr:hover {
+    background-color: #f1f8ff;
+}
+
+.local-train {
+    background-color: #f8f9fa;
+}
+
+.view-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.view-btn:hover {
+    background-color: #218838;
+}
+
+.route-info {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.route-info h2 {
+    margin-bottom: 1rem;
+    color: #234567;
+}
+
+.route-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.route-card {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    border-left: 4px solid #234567;
+}
+
+.route-card h3 {
+    color: #234567;
+    margin-bottom: 0.5rem;
+}
+
+.route-card p {
+    margin-bottom: 0.5rem;
+}
+
+/* footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #343a40;
+    color: white;
+    margin-top: 2rem;
+} */
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 800px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-body {
+    margin-top: 1.5rem;
+}
+
+.station-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.station-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.station-name {
+    font-weight: 500;
+}
+
+.station-time {
+    color: #666;
+}
+
+.days-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.day-box {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.day-active {
+    background-color: #28a745;
+    color: white;
+}
+
+.day-inactive {
+    background-color: #f8f9fa;
+    color: #6c757d;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    th, td {
+        padding: 0.8rem 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 2% auto;
+        padding: 1.5rem 1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        
+           
+            <h1>Easy Way TrainTicket Booking System</h1>
+            
+        </div>
+    </header>
+
+    <main>
+        <div class="controls">
+            <div class="filter-section">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="express">Express Trains</button>
+                    <button class="tab-btn" data-tab="local">Suburban Trains</button>
+                </div>
+
+                <div class="filter-group" id="express-filters">
+                    <div class="filter-row">
+                        <div>
+                            <label for="from-station">From Station:</label>
+                            <select id="from-station">
+                                <option value="">All Stations</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="to-station">To Station:</label>
+                            <select id="to-station">
+                                <option value="">All Stations</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div>
+                            <label for="time-range">Time Range:</label>
+                            <select id="time-range">
+                                <option value="all">All Day (5AM-11PM)</option>
+                                <option value="morning">Morning (5AM-11AM)</option>
+                                <option value="afternoon">Afternoon (11AM-4PM)</option>
+                                <option value="evening">Evening (4PM-8PM)</option>
+                                <option value="night">Night (8PM-11PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group" id="local-filters" style="display:none">
+                    <div class="filter-row">
+                        <div>
+                            <label for="local-route">Select Route:</label>
+                            <select id="local-route">
+                                <option value="arakkonam">Chennai - Arakkonam</option>
+                                <option value="tambaram">Chennai - Tambaram</option>
+                                <option value="chengalpattu">Chennai - Chengalpattu</option>
+                                <option value="Kanchipuram">Chennai - Kanchipuram</option>
+                                <option value="Avadi">Chennai - Avadi</option>
+                                <option value="Tiruvallur">Chennai - Tiruvallur</option>
+                                <option value="Perambur">Chennai - Perambur</option>
+                                <option value="Villivakkam">Chennai - Villivakkam</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="local-time">Time Range:</label>
+                            <select id="local-time">
+                                <option value="all">All Day (5AM-11PM)</option>
+                                <option value="peak">Peak Hours (7AM-10AM & 5PM-8PM)</option>
+                                <option value="offpeak">Off-Peak Hours</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="search-btn">Search Trains</button>
+                    <button id="reset-btn">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="schedule-container">
+            <div class="loading" id="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading train data...
+            </div>
+            <table id="train-table">
+                <thead>
+                    <tr>
+                        <th>Train No.</th>
+                        <th>Train Name</th>
+                        <th>Type</th>
+                        <th>Departure</th>
+                        <th>Arrival</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Duration</th>
+                        <th>Days</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="train-data">
+                    <!-- Train data will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="modal" id="schedule-modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2 id="modal-title">Train Schedule</h2>
+                <div class="modal-body" id="modal-body">
+                    <!-- Detailed schedule will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="route-info" id="route-info">
+            <h2 id="route-title">Route Information</h2>
+            <div id="route-details">
+                <!-- Route details will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; </p>
+        <p> <span id="update-date"></span></p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const fromStationSelect = document.getElementById('from-station');
+    const toStationSelect = document.getElementById('to-station');
+    const timeRangeSelect = document.getElementById('time-range');
+    const localRouteSelect = document.getElementById('local-route');
+    const localTimeSelect = document.getElementById('local-time');
+    const searchBtn = document.getElementById('search-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const trainData = document.getElementById('train-data');
+    const loading = document.getElementById('loading');
+    const scheduleModal = document.getElementById('schedule-modal');
+    const closeBtn = document.querySelector('.close-btn');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const expressFilters = document.getElementById('express-filters');
+    const localFilters = document.getElementById('local-filters');
+    const routeInfo = document.getElementById('route-info');
+    const routeTitle = document.getElementById('route-title');
+    const routeDetails = document.getElementById('route-details');
+    const updateDate = document.getElementById('update-date');
+    
+    // Current active tab
+    let activeTab = 'express';
+    
+    // Set current date
+    const today = new Date();
+    updateDate.textContent = today.toLocaleDateString('en-IN', { 
+        day: 'numeric', 
+        month: 'long', 
+        year: 'numeric' 
+    });
+
+    // Tamil Nadu stations data
+    const tamilNaduStations = [
+        { code: 'MAS', name: 'Chennai Central', district: 'Chennai' },
+       
+        { code: 'CBE', name: 'Coimbatore Junction', district: 'Coimbatore' },
+        { code: 'MDU', name: 'Madurai Junction', district: 'Madurai' },
+        { code: 'TPJ', name: 'Tiruchirappalli Junction', district: 'Tiruchirappalli' },
+        { code: 'TEN', name: 'Tirunelveli Junction', district: 'Tirunelveli' },
+        { code: 'ED', name: 'Erode Junction', district: 'Erode' },
+        { code: 'SA', name: 'Salem Junction', district: 'Salem' },
+        { code: 'DG', name: 'Dindigul Junction', district: 'Dindigul' },
+        { code: 'TJ', name: 'Thanjavur Junction', district: 'Thanjavur' },
+        { code: 'TUP', name: 'Tiruppur', district: 'Tiruppur' },
+        { code: 'KRR', name: 'Karur Junction', district: 'Karur' },
+        { code: 'VM', name: 'Villupuram Junction', district: 'Villupuram' },
+        { code: 'NGT', name: 'Nagapattinam Junction', district: 'Nagapattinam' },
+        { code: 'PDKT', name: 'Pudukkottai', district: 'Pudukkottai' },
+        { code: 'TNM', name: 'Tiruvannamalai', district: 'Tiruvannamalai' },
+        { code: 'VLR', name: 'Vellore Cantonment', district: 'Vellore' }
+    ];
+
+    // Initialize the application
+    function init() {
+        // Populate station dropdowns
+        populateStationDropdowns();
+        
+        // Set up tab switching
+        setupTabSwitching();
+        
+        // Set up event listeners
+        setupEventListeners();
+        
+        // Load default data (express trains)
+        fetchExpressTrains('', '', 'all');
+        
+        // Load route information
+        loadRouteInformation();
+    }
+
+    // Populate station dropdowns
+    function populateStationDropdowns() {
+        tamilNaduStations.forEach(station => {
+            const fromOption = document.createElement('option');
+            fromOption.value = station.code;
+            fromOption.textContent = `${station.code} - ${station.name}`;
+            fromStationSelect.appendChild(fromOption);
+            
+            const toOption = document.createElement('option');
+            toOption.value = station.code;
+            toOption.textContent = `${station.code} - ${station.name}`;
+            toStationSelect.appendChild(toOption);
+        });
+    }
+
+    // Set up tab switching
+    function setupTabSwitching() {
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active tab
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                activeTab = this.getAttribute('data-tab');
+                
+                // Show/hide filters
+                if (activeTab === 'express') {
+                    expressFilters.style.display = 'flex';
+                    localFilters.style.display = 'none';
+                } else {
+                    expressFilters.style.display = 'none';
+                    localFilters.style.display = 'flex';
+                }
+                
+                // Reset and load default data
+                resetBtn.click();
+            });
+        });
+    }
+
+    // Set up all event listeners
+    function setupEventListeners() {
+        // Search button click handler
+        searchBtn.addEventListener('click', function() {
+            if (activeTab === 'express') {
+                const fromStation = fromStationSelect.value;
+                const toStation = toStationSelect.value;
+                const timeRange = timeRangeSelect.value;
+                fetchExpressTrains(fromStation, toStation, timeRange);
+            } else {
+                const route = localRouteSelect.value;
+                const timeRange = localTimeSelect.value;
+                fetchLocalTrains(route, timeRange);
+            }
+        });
+
+        // Reset button click handler
+        resetBtn.addEventListener('click', function() {
+            if (activeTab === 'express') {
+                fromStationSelect.value = '';
+                toStationSelect.value = '';
+                timeRangeSelect.value = 'all';
+            } else {
+                localRouteSelect.value = 'arakkonam';
+                localTimeSelect.value = 'all';
+            }
+            
+            trainData.innerHTML = '';
+            if (activeTab === 'express') {
+                fetchExpressTrains('', '', 'all');
+            } else {
+                fetchLocalTrains('arakkonam', 'all');
+            }
+        });
+
+        // Close modal
+        closeBtn.addEventListener('click', function() {
+            scheduleModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === scheduleModal) {
+                scheduleModal.style.display = 'none';
+            }
+        });
+    }
+
+    // Load route information
+    function loadRouteInformation() {
+        routeTitle.textContent = 'Popular Routes in Tamil Nadu';
+        
+        const popularRoutes = [
+            {
+                from: 'MAS - Chennai Central',
+                to: 'CBE - Coimbatore Junction',
+                distance: '497 km',
+                duration: '7-8 hours',
+                trains: '10+ daily trains'
+            },
+            {
+                from: 'MAS - Chennai Central',
+                to: 'MDU - Madurai Junction',
+                distance: '497 km',
+                duration: '7-8 hours',
+                trains: '8+ daily trains'
+            },
+            {
+                from: 'MAS - Chennai Central',
+                to: 'TPJ - Tiruchirappalli',
+                distance: '336 km',
+                duration: '5-6 hours',
+                trains: '12+ daily trains'
+            },
+            {
+                from: 'CBE - Coimbatore Junction',
+                to: 'MDU - Madurai Junction',
+                distance: '220 km',
+                duration: '4-5 hours',
+                trains: '6+ daily trains'
+            },
+            {
+                from: 'MAS - Chennai Central',
+                to: 'AJJ - Arakkonam',
+                distance: '69 km',
+                duration: '1-1.5 hours',
+                trains: '30+ daily suburban trains'
+            },
+            {
+                from: 'MAS - Chennai Central',
+                to: 'TBM - Tambaram',
+                distance: '35 km',
+                duration: '45-60 mins',
+                trains: '50+ daily suburban trains'
+            }
+        ];
+        
+        let html = '<div class="route-details">';
+        
+        popularRoutes.forEach(route => {
+            html += `
+                <div class="route-card">
+                    <h3>${route.from} to ${route.to}</h3>
+                    <p><strong>Distance:</strong> ${route.distance}</p>
+                    <p><strong>Duration:</strong> ${route.duration}</p>
+                    <p><strong>Available Trains:</strong> ${route.trains}</p>
+                </div>
+            `;
+        });
+        
+        html += '</div>';
+        routeDetails.innerHTML = html;
+    }
+
+    // Fetch express trains
+    function fetchExpressTrains(fromStation, toStation, timeRange) {
+        loading.style.display = 'block';
+        trainData.innerHTML = '';
+        
+        // Simulated API call with timeout
+        setTimeout(() => {
+            const simulatedTrains = getSimulatedExpressTrains(fromStation, toStation, timeRange);
+            
+            if (simulatedTrains.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="10" style="text-align: center;">No express trains found matching your criteria</td>`;
+                trainData.appendChild(row);
+            } else {
+                simulatedTrains.forEach(train => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${train.number}</td>
+                        <td>${train.name}</td>
+                        <td>${train.type}</td>
+                        <td>${train.departure}</td>
+                        <td>${train.arrival}</td>
+                        <td>${train.from}</td>
+                        <td>${train.to}</td>
+                        <td>${train.duration}</td>
+                        <td>${getDaysHtml(train.days)}</td>
+                        <td><button class="view-btn" data-train="${train.number}">View Schedule</button></td>
+                    `;
+                    trainData.appendChild(row);
+                });
+                
+                // Add event listeners to view buttons
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const trainNumber = this.getAttribute('data-train');
+                        viewTrainSchedule(trainNumber);
+                    });
+                });
+            }
+            
+            loading.style.display = 'none';
+        }, 800);
+    }
+
+    // Fetch local trains
+    function fetchLocalTrains(route, timeRange) {
+        loading.style.display = 'block';
+        trainData.innerHTML = '';
+        
+        // Simulated API call with timeout
+        setTimeout(() => {
+            const simulatedTrains = getSimulatedLocalTrains(route, timeRange);
+            
+            if (simulatedTrains.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="10" style="text-align: center;">No suburban trains found for this route</td>`;
+                trainData.appendChild(row);
+            } else {
+                simulatedTrains.forEach(train => {
+                    const row = document.createElement('tr');
+                    row.className = 'local-train';
+                    row.innerHTML = `
+                        <td>${train.number}</td>
+                        <td>${train.name}</td>
+                        <td>${train.type}</td>
+                        <td>${train.departure}</td>
+                        <td>${train.arrival}</td>
+                        <td>${train.from}</td>
+                        <td>${train.to}</td>
+                        <td>${train.duration}</td>
+                        <td>${getDaysHtml(train.days)}</td>
+                        <td><button class="view-btn" data-train="${train.number}">View Schedule</button></td>
+                    `;
+                    trainData.appendChild(row);
+                });
+                
+                // Add event listeners to view buttons
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const trainNumber = this.getAttribute('data-train');
+                        viewTrainSchedule(trainNumber, true);
+                    });
+                });
+            }
+            
+            loading.style.display = 'none';
+        }, 600);
+    }
+
+    // View detailed train schedule
+    function viewTrainSchedule(trainNumber, isLocal = false) {
+        loading.style.display = 'block';
+        scheduleModal.style.display = 'block';
+        
+        // Simulated API call with timeout
+        setTimeout(() => {
+            const simulatedSchedule = isLocal ? 
+                getSimulatedLocalSchedule(trainNumber) : 
+                getSimulatedExpressSchedule(trainNumber);
+            
+            modalTitle.textContent = `${simulatedSchedule.number} - ${simulatedSchedule.name}`;
+            
+            let html = `
+                <div class="train-info">
+                    <p><strong>Type:</strong> ${simulatedSchedule.type}</p>
+                    <p><strong>Runs On:</strong> ${getDaysText(simulatedSchedule.days)}</p>
+                    <p><strong>Total Distance:</strong> ${simulatedSchedule.totalDistance} km</p>
+                    <p><strong>Total Duration:</strong> ${simulatedSchedule.totalDuration}</p>
+                </div>
+                <div class="station-list">
+                    <h3>Route Schedule</h3>
+            `;
+            
+            simulatedSchedule.route.forEach(stop => {
+                html += `
+                    <div class="station-item">
+                        <div>
+                            <span class="station-name">${stop.station} (${stop.code})</span>
+                            <div>
+                                <span>Arrival: ${stop.arrival || '--'}</span>
+                                <span style="margin-left: 1rem;">Departure: ${stop.departure || '--'}</span>
+                            </div>
+                        </div>
+                        <div class="station-time">${stop.distance} km</div>
+                    </div>
+                `;
+            });
+            
+            html += `</div>`;
+            modalBody.innerHTML = html;
+            
+            loading.style.display = 'none';
+        }, 700);
+    }
+
+    // Helper function to generate days HTML
+    function getDaysHtml(days) {
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        let html = '<div class="days-row">';
+        
+        days.forEach((active, index) => {
+            html += `<div class="day-box ${active ? 'day-active' : 'day-inactive'}">${dayNames[index]}</div>`;
+        });
+        
+        html += '</div>';
+        return html;
+    }
+
+    // Helper function to get days as text
+    function getDaysText(days) {
+        const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const activeDays = days.map((active, index) => active ? dayNames[index] : null).filter(day => day);
+        
+        if (activeDays.length === 7) return 'Daily';
+        if (activeDays.length === 5 && !days[0] && !days[6]) return 'Weekdays';
+        if (activeDays.length === 2 && days[0] && days[6]) return 'Weekends';
+        
+        return activeDays.join(', ');
+    }
+
+    // Simulated data functions
+    
+    // Get simulated express trains based on filters
+    function getSimulatedExpressTrains(fromStation, toStation, timeRange) {
+        // All express trains data (5AM to 11PM)
+        const allExpressTrains = [
+            // Early Morning Trains (5AM-8AM)
+            {
+                number: '12637',
+                name: 'Pallavan Express',
+                type: 'EXP',
+                departure: '05:30',
+                arrival: '10:45',
+                from: 'MAS - Chennai Central',
+                to: 'TPJ - Tiruchirappalli',
+                duration: '5h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            {
+                number: '12667',
+                name: 'Nilagiri Express',
+                type: 'EXP',
+                departure: '06:15',
+                arrival: '13:30',
+                from: 'MAS - Chennai Central',
+                to: 'MTP - Metupalaiyam',
+                duration: '7h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            // Morning Trains (8AM-12PM)
+            {
+                number: '12635',
+                name: 'Chennai Express',
+                type: 'EXP',
+                departure: '08:30',
+                arrival: '15:45',
+                from: 'MAS - Chennai Central',
+                to: 'CBE - Coimbatore Junction',
+                duration: '7h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            {
+                number: '12673',
+                name: 'Vaigai Express',
+                type: 'EXP',
+                departure: '10:15',
+                arrival: '17:30',
+                from: 'MAS - Chennai Central',
+                to: 'MDU - Madurai Junction',
+                duration: '7h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            // Afternoon Trains (12PM-4PM)
+            {
+                number: '12639',
+                name: 'Rockfort Express',
+                type: 'EXP',
+                departure: '13:20',
+                arrival: '19:35',
+                from: 'MAS - Chennai Central',
+                to: 'TPJ - Tiruchirappalli',
+                duration: '6h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            {
+                number: '12671',
+                name: 'Pothigai Express',
+                type: 'EXP',
+                departure: '14:45',
+                arrival: '22:00',
+                from: 'MAS - Chennai Central',
+                to: 'TEN - Tirunelveli',
+                duration: '7h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            // Evening Trains (4PM-8PM)
+            {
+                number: '12675',
+                name: 'Pandian Express',
+                type: 'EXP',
+                departure: '16:30',
+                arrival: '23:45',
+                from: 'MAS - Chennai Central',
+                to: 'MDU - Madurai Junction',
+                duration: '7h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            {
+                number: '12641',
+                name: 'Tejas Express',
+                type: 'EXP',
+                departure: '17:15',
+                arrival: '23:30',
+                from: 'MAS - Chennai Central',
+                to: 'MDU - Madurai Junction',
+                duration: '6h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            // Night Trains (8PM-11PM)
+            {
+                number: '12659',
+                name: 'Guruvayur Express',
+                type: 'EXP',
+                departure: '20:15',
+                arrival: '06:30',
+                from: 'MAS - Chennai Central',
+                to: 'GUV - Guruvayur',
+                duration: '10h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            },
+            {
+                number: '12695',
+                name: 'Trivandrum Mail',
+                type: 'EXP',
+                departure: '21:30',
+                arrival: '09:45',
+                from: 'MAS - Chennai Central',
+                to: 'TVM - Trivandrum Central',
+                duration: '12h 15m',
+                days: [1, 1, 1, 1, 1, 1, 1] // Daily
+            }
+        ];
+        
+        // Filter trains based on time range
+        let filteredTrains = allExpressTrains.filter(train => {
+            const departureHour = parseInt(train.departure.split(':')[0]);
+            
+            if (timeRange === 'morning') {
+                return departureHour >= 5 && departureHour < 11;
+            } else if (timeRange === 'afternoon') {
+                return departureHour >= 11 && departureHour < 16;
+            } else if (timeRange === 'evening') {
+                return departureHour >= 16 && departureHour < 20;
+            } else if (timeRange === 'night') {
+                return departureHour >= 20 || departureHour < 5;
+            }
+            return true; // 'all' time range
+        });
+        
+        // Filter by from station if specified
+        if (fromStation) {
+            filteredTrains = filteredTrains.filter(train => {
+                const fromCode = train.from.split(' - ')[0];
+                return fromCode === fromStation;
+            });
+        }
+        
+        // Filter by to station if specified
+        if (toStation) {
+            filteredTrains = filteredTrains.filter(train => {
+                const toCode = train.to.split(' - ')[0];
+                return toCode === toStation;
+            });
+        }
+        
+        return filteredTrains;
+    }
+
+    // Get simulated local trains based on route and time range
+    function getSimulatedLocalTrains(route, timeRange) {
+        // Base data for suburban trains
+        const baseTrains = [];
+        
+        if (route === 'arakkonam') {
+            // Chennai - Arakkonam route
+            for (let i = 0; i < 24; i++) {
+                const hour = i % 24;
+                const departureTime = `${hour.toString().padStart(2, '0')}:${(i % 2 === 0 ? '00' : '30')}`;
+                const arrivalTime = `${(hour + 1).toString().padStart(2, '0')}:${(i % 2 === 0 ? '45' : '15')}`;
+                
+                baseTrains.push({
+                    number: `43${150 + i}`,
+                    name: 'Chennai - Arakkonam EMU',
+                    type: 'EMU',
+                    departure: departureTime,
+                    arrival: arrivalTime,
+                    from: 'MAS - Chennai Central',
+                    to: 'AJJ - Arakkonam',
+                    duration: '1h 15m',
+                    days: [1, 1, 1, 1, 1, 1, 1] // Daily
+                });
+            }
+        } else if (route === 'tambaram') {
+            // Chennai - Tambaram route
+            for (let i = 0; i < 36; i++) {
+                const hour = Math.floor(i / 2) % 24;
+                const minutes = (i % 2 === 0) ? '00' : '30';
+                const departureTime = `${hour.toString().padStart(2, '0')}:${minutes}`;
+                const arrivalTime = `${hour.toString().padStart(2, '0')}:${(minutes === '00' ? '45' : '15')}`;
+                
+                baseTrains.push({
+                    number: `43${200 + i}`,
+                    name: 'Chennai - Tambaram EMU',
+                    type: 'EMU',
+                    departure: departureTime,
+                    arrival: arrivalTime,
+                    from: 'MAS - Chennai Central',
+                    to: 'TBM - Tambaram',
+                    duration: '45m',
+                    days: [1, 1, 1, 1, 1, 1, 1] // Daily
+                });
+            }
+        } else {
+            // Chennai - Chengalpattu route
+            for (let i = 0; i < 18; i++) {
+                const hour = 5 + Math.floor(i / 2);
+                const minutes = (i % 2 === 0) ? '00' : '30';
+                const departureTime = `${hour.toString().padStart(2, '0')}:${minutes}`;
+                const arrivalTime = `${(hour + 1).toString().padStart(2, '0')}:${(minutes === '00' ? '15' : '45')}`;
+                
+                baseTrains.push({
+                    number: `43${250 + i}`,
+                    name: 'Chennai - Chengalpattu EMU',
+                    type: 'EMU',
+                    departure: departureTime,
+                    arrival: arrivalTime,
+                    from: 'MAS - Chennai Central',
+                    to: 'CGL - Chengalpattu',
+                    duration: '1h 15m',
+                    days: [1, 1, 1, 1, 1, 1, 1] // Daily
+                });
+            }
+        }
+        
+        // Filter by time range
+        return baseTrains.filter(train => {
+            const departureHour = parseInt(train.departure.split(':')[0]);
+            const departureMinutes = parseInt(train.departure.split(':')[1]);
+            const totalMinutes = departureHour * 60 + departureMinutes;
+            
+            if (timeRange === 'peak') {
+                // Peak hours: 7-10AM and 5-8PM
+                return (totalMinutes >= 7*60 && totalMinutes < 10*60) || 
+                       (totalMinutes >= 17*60 && totalMinutes < 20*60);
+            } else if (timeRange === 'offpeak') {
+                // Off-peak hours: not peak hours
+                return !((totalMinutes >= 7*60 && totalMinutes < 10*60) || 
+                         (totalMinutes >= 17*60 && totalMinutes < 20*60));
+            }
+            return true; // 'all' time range
+        });
+    }
+
+    // Get simulated express train schedule
+    function getSimulatedExpressSchedule(trainNumber) {
+        const schedules = {
+            '12635': {
+                number: '12635',
+                name: 'Chennai Express',
+                type: 'Express',
+                days: [1, 1, 1, 1, 1, 1, 1],
+                totalDistance: '497 km',
+                totalDuration: '7h 15m',
+                route: [
+                    { station: 'Chennai Central', code: 'MAS', departure: '08:30', arrival: '', distance: 0 },
+                    { station: 'Arakkonam', code: 'AJJ', departure: '09:45', arrival: '09:42', distance: 69 },
+                    { station: 'Katpadi Junction', code: 'KPD', departure: '11:15', arrival: '11:10', distance: 130 },
+                    { station: 'Jolarpettai', code: 'JTJ', departure: '12:30', arrival: '12:27', distance: 214 },
+                    { station: 'Salem Junction', code: 'SA', departure: '14:05', arrival: '14:00', distance: 334 },
+                    { station: 'Erode Junction', code: 'ED', departure: '15:00', arrival: '14:55', distance: 396 },
+                    { station: 'Tiruppur', code: 'TUP', departure: '15:38', arrival: '15:35', distance: 448 },
+                    { station: 'Coimbatore Junction', code: 'CBE', departure: '', arrival: '16:15', distance: 497 }
+                ]
+            },
+            '12637': {
+                number: '12637',
+                name: 'Pallavan Express',
+                type: 'Express',
+                days: [1, 1, 1, 1, 1, 1, 1],
+                totalDistance: '336 km',
+                totalDuration: '5h 15m',
+                route: [
+                    { station: 'Chennai Central', code: 'MAS', departure: '05:30', arrival: '', distance: 0 },
+                    { station: 'Chengalpattu', code: 'CGL', departure: '06:28', arrival: '06:25', distance: 56 },
+                    { station: 'Villupuram Junction', code: 'VM', departure: '07:50', arrival: '07:45', distance: 159 },
+                    { station: 'Ariyalur', code: 'ALU', departure: '09:15', arrival: '09:12', distance: 250 },
+                    { station: 'Tiruchirappalli Junction', code: 'TPJ', departure: '', arrival: '10:45', distance: 336 }
+                ]
+            }
+        };
+        
+        return schedules[trainNumber] || {
+            number: trainNumber,
+            name: 'Sample Express Train',
+            type: 'Express',
+            days: [1, 1, 1, 1, 1, 1, 1],
+            totalDistance: '300 km',
+            totalDuration: '5h 30m',
+            route: [
+                { station: 'Station A', code: 'STA', departure: '08:00', arrival: '', distance: 0 },
+                { station: 'Station B', code: 'STB', departure: '09:30', arrival: '09:25', distance: 120 },
+                { station: 'Station C', code: 'STC', departure: '', arrival: '11:00', distance: 240 }
+            ]
+        };
+    }
+
+    // Get simulated local train schedule
+    function getSimulatedLocalSchedule(trainNumber) {
+        const schedules = {
+            // Chennai - Arakkonam trains
+            '43151': {
+                number: '43151',
+                name: 'Chennai - Arakkonam EMU',
+                type: 'EMU',
+                days: [1, 1, 1, 1, 1, 1, 1],
+                totalDistance: '69 km',
+                totalDuration: '1h 15m',
+                route: [
+                    { station: 'Chennai Central', code: 'MAS', departure: '05:30', arrival: '', distance: 0 },
+                    { station: 'Perambur', code: 'PER', departure: '05:38', arrival: '05:37', distance: 5 },
+                    { station: 'Villivakkam', code: 'VLK', departure: '05:45', arrival: '05:44', distance: 9 },
+                    { station: 'Ambattur', code: 'ABU', departure: '05:51', arrival: '05:50', distance: 13 },
+                    { station: 'Pattaravakkam', code: 'PTKM', departure: '05:56', arrival: '05:55', distance: 16 },
+                    { station: 'Avadi', code: 'AVD', departure: '06:02', arrival: '06:01', distance: 19 },
+                    { station: 'Hindu College', code: 'HC', departure: '06:08', arrival: '06:07', distance: 23 },
+                    { station: 'Tiruninravur', code: 'TI', departure: '06:15', arrival: '06:14', distance: 27 },
+                    { station: 'Veppampattu', code: 'VEU', departure: '06:22', arrival: '06:21', distance: 31 },
+                    { station: 'Sevvapet Road', code: 'SVR', departure: '06:28', arrival: '06:27', distance: 35 },
+                    { station: 'Putlur', code: 'PTLR', departure: '06:35', arrival: '06:34', distance: 39 },
+                    { station: 'Tiruvallur', code: 'TRL', departure: '06:45', arrival: '06:40', distance: 42 },
+                    { station: 'Egattur', code: 'EGA', departure: '06:52', arrival: '06:51', distance: 46 },
+                    { station: 'Kadambattur', code: 'KBT', departure: '06:58', arrival: '06:57', distance: 50 },
+                    { station: 'Senjipanambakkam', code: 'SPAM', departure: '07:05', arrival: '07:04', distance: 54 },
+                    { station: 'Arakkonam', code: 'AJJ', departure: '', arrival: '07:15', distance: 69 }
+                ]
+            },
+            // Chennai - Tambaram trains
+            '43101': {
+                number: '43101',
+                name: 'Chennai - Tambaram EMU',
+                type: 'EMU',
+                days: [1, 1, 1, 1, 1, 1, 1],
+                totalDistance: '35 km',
+                totalDuration: '45m',
+                route: [
+                    { station: 'Chennai Central', code: 'MAS', departure: '04:30', arrival: '', distance: 0 },
+                    { station: 'Chennai Park', code: 'MPK', departure: '04:35', arrival: '04:34', distance: 2 },
+                    { station: 'Chennai Egmore', code: 'MS', departure: '04:40', arrival: '04:39', distance: 4 },
+                    { station: 'Chetpet', code: 'MSC', departure: '04:46', arrival: '04:45', distance: 7 },
+                    { station: 'Nungambakkam', code: 'NBK', departure: '04:50', arrival: '04:49', distance: 9 },
+                    { station: 'Kodambakkam', code: 'MKK', departure: '04:54', arrival: '04:53', distance: 11 },
+                    { station: 'Mambalam', code: 'MBM', departure: '04:58', arrival: '04:57', distance: 13 },
+                    { station: 'Saidapet', code: 'SP', departure: '05:03', arrival: '05:02', distance: 15 },
+                    { station: 'Guindy', code: 'GDY', departure: '05:08', arrival: '05:07', distance: 17 },
+                    { station: 'St. Thomas Mount', code: 'STM', departure: '05:13', arrival: '05:12', distance: 19 },
+                    { station: 'Pazhavanthangal', code: 'PZA', departure: '05:17', arrival: '05:16', distance: 21 },
+                    { station: 'Meenambakkam', code: 'MKM', departure: '05:21', arrival: '05:20', distance: 23 },
+                    { station: 'Trisulam', code: 'TLM', departure: '05:25', arrival: '05:24', distance: 25 },
+                    { station: 'Pallavaram', code: 'PV', departure: '05:29', arrival: '05:28', distance: 27 },
+                    { station: 'Chromepet', code: 'CMP', departure: '05:33', arrival: '05:32', distance: 29 },
+                    { station: 'Tambaram Sanatorium', code: 'TBMS', departure: '05:37', arrival: '05:36', distance: 31 },
+                    { station: 'Tambaram', code: 'TBM', departure: '', arrival: '05:45', distance: 35 }
+                ]
+            }
+        };
+        
+        return schedules[trainNumber] || {
+            number: trainNumber,
+            name: 'Sample Suburban Train',
+            type: 'EMU',
+            days: [1, 1, 1, 1, 1, 1, 1],
+            totalDistance: '30 km',
+            totalDuration: '1h',
+            route: [
+                { station: 'Station A', code: 'STA', departure: '08:00', arrival: '', distance: 0 },
+                { station: 'Station B', code: 'STB', departure: '08:15', arrival: '08:14', distance: 5 },
+                { station: 'Station C', code: 'STC', departure: '', arrival: '08:30', distance: 10 }
+            ]
+        };
+    }
+    
+    // Initialize the application
+    init();
+});       
+    </script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Express Train Reservation</title>
+    <link rel="icon" type="image/png" href="logo_train-removebg-preview.png">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("https://blog.trainman.in/static/blog/images/train-catch-low-res.gif") no-repeat center center/cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            width: 90%;
+            margin: 20px auto;
+            padding: 30px;
+            background-color:transparent;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .btn-group button {
+            flex: 1;
+            min-width: 120px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-group button:hover {
+            background-color: #0056b3;
+        }
+        .btn-group button.go-home {
+            background-color: #6c757d;
+        }
+        .btn-group button.go-home:hover {
+            background-color: #5a6268;
+        }
+        .btn-group button.view-bookings {
+            background-color: #28a745;
+        }
+        .btn-group button.view-bookings:hover {
+            background-color: #218838;
+        }
+        #confirmation-modal, #payment-screen {
+            display: none;
+            padding: 20px;
+            background-color: transparent;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        #confirmation-modal h4 {
+            color: green;
+            font-size: 24px;
+        }
+        #confirmation-modal p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #action-buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        #action-buttons button {
+            margin: 5px 10px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #action-buttons button:hover {
+            background-color: #218838;
+        }
+       #payment-screen .qr-code {
+    margin-top: 10px;
+    width: 180px;   /* set exact size */
+    height: auto;   /* keep aspect ratio */
+    display: block;
+    margin-left: auto;
+    margin-right: auto; /* center it */
+}
+        #countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+            margin: 10px 0;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .success-animation {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #28a745;
+            color: white;
+            font-size: 30px;
+            line-height: 60px;
+            text-align: center;
+            margin: 10px 0;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Reservation for Express Trains</h1>
+        <form id="reservation-form">
+            <input type="text" hidden id="username" value="Guest">
+
+            <label>From Station:</label>
+            <select id="from-station" required>
+                <option value="">Select From Station</option>
+                <option>Chennai Central</option>
+                <option>Madurai</option>
+                <option>Arakkonam</option>
+                <option>Salem</option>
+                <option>Coimbatore</option>
+                <option>Kanchipuram</option>
+                <option>Tiruvallur</option>
+            </select>
+            <div id="from-station-error" class="error-message">Please select a departure station</div>
+
+            <label>To Station:</label>
+            <select id="to-station" required>
+                <option value="">Select To Station</option>
+                <option>Chennai Central</option>
+                <option>Madurai</option>
+                <option>Arakkonam</option>
+                <option>Salem</option>
+                <option>Coimbatore</option>
+                <option>Kanchipuram</option>
+                <option>Tiruvallur</option>
+            </select>
+            <div id="to-station-error" class="error-message">Please select a destination station</div>
+
+            <label>Class:</label>
+            <select id="class" required>
+                <option value="">Select Class</option>
+                <option>Sleeper</option>
+                <option>3AC</option>
+                <option>2AC</option>
+                <option>1AC</option>
+            </select>
+            <div id="class-error" class="error-message">Please select a travel class</div>
+
+            <label>Number of Passengers:</label>
+            <select id="num-passengers" required>
+                <option value="">Select Number of Passengers</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+            </select>
+            <div id="passengers-error" class="error-message">Please select number of passengers</div>
+
+            <label>Total Fare:</label>
+            <input type="text" id="fare" readonly>
+
+            <div class="btn-group">
+                <button type="submit">Book</button>
+                <button type="reset">Reset</button>
+                <button type="button" class="view-bookings" id="view-bookings-btn">My Bookings</button>
+                <button type="button" class="go-home">Home</button>
+            </div>
+        </form>
+
+        <div id="payment-screen">
+            <h3>Pay with Google Pay</h3>
+            <img src="https://i.ibb.co/1ttkyPHS/payment.jpg" alt="GPay" width="200">
+            <p>Processing payment, please wait...</p>
+            <div id="countdown">5</div>
+        </div>
+
+        <div id="confirmation-modal">
+            <div class="success-animation">✓</div>
+            <h4>Booking Confirmed Successfully!</h4>
+            <p id="booking-id"></p>
+            <p id="ticket-details"></p>
+            <div id="action-buttons">
+                <button id="book-another">Book Another Ticket</button>
+                <button class="view-bookings" id="view-bookings-confirm">View My Bookings</button>
+                <button class="go-home">Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+        // Initialize session storage for bookings if not exists
+        if (!localStorage.getItem('trainBookings')) {
+            localStorage.setItem('trainBookings', JSON.stringify([]));
+        }
+
+        const stationOrder = [
+            "Chennai Central", "Madurai", "Arakkonam", "Salem", "Coimbatore", "Kanchipuram", "Tiruvallur"
+        ];
+
+        // Function to show error message
+        function showError(fieldId, message) {
+            $(`#${fieldId}-error`).text(message).show();
+        }
+
+        // Function to hide error message
+        function hideError(fieldId) {
+            $(`#${fieldId}-error`).hide();
+        }
+
+        // Calculate fare based on stations, class and passengers
+        function calculateFare(from, to, cls, passengers) {
+            const fromIndex = stationOrder.indexOf(from);
+            const toIndex = stationOrder.indexOf(to);
+            if (fromIndex === -1 || toIndex === -1) return 0;
+            
+            const distance = Math.abs(fromIndex - toIndex);
+            const baseFare = cls === "1AC" ? 2500 : 
+                             cls === "2AC" ? 1500 :
+                             cls === "3AC" ? 1000 :
+                             cls === "Sleeper" ? 500 : 0;
+            return baseFare * distance * passengers;
+        }
+
+        // Validate that from and to stations are different
+        function validateStations() {
+            const from = $('#from-station').val();
+            const to = $('#to-station').val();
+            
+            hideError('from-station');
+            hideError('to-station');
+            
+            if (!from) {
+                showError('from-station', 'Please select a departure station');
+                return false;
+            }
+            
+            if (!to) {
+                showError('to-station', 'Please select a destination station');
+                return false;
+            }
+            
+            if (from && to && from === to) {
+                showError('to-station', 'From and To station cannot be the same');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Validate class selection
+        function validateClass() {
+            const cls = $('#class').val();
+            hideError('class');
+            
+            if (!cls) {
+                showError('class', 'Please select a travel class');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Validate passengers selection
+        function validatePassengers() {
+            const passengers = $('#num-passengers').val();
+            hideError('passengers');
+            
+            if (!passengers) {
+                showError('passengers', 'Please select number of passengers');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Update fare field based on selections
+        function updateFareField() {
+            const from = $('#from-station').val();
+            const to = $('#to-station').val();
+            const cls = $('#class').val();
+            const passengers = parseInt($('#num-passengers').val()) || 0;
+            
+            if (from && to && from !== to && cls && passengers > 0) {
+                const fare = calculateFare(from, to, cls, passengers);
+                $('#fare').val(`₹${fare}`);
+            } else {
+                $('#fare').val('');
+            }
+        }
+
+        // Event listeners for form fields
+        $('#from-station, #to-station').on('change', function() {
+            hideError('from-station');
+            hideError('to-station');
+            validateStations();
+            updateFareField();
+        });
+
+        $('#class').on('change', function() {
+            hideError('class');
+            validateClass();
+            updateFareField();
+        });
+
+        $('#num-passengers').on('change', function() {
+            hideError('passengers');
+            validatePassengers();
+            updateFareField();
+        });
+
+        // Form submission handler
+        $('#reservation-form').on('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all fields
+            const isStationsValid = validateStations();
+            const isClassValid = validateClass();
+            const isPassengersValid = validatePassengers();
+            
+            if (!isStationsValid || !isClassValid || !isPassengersValid) {
+                return;
+            }
+            
+            const from = $('#from-station').val();
+            const to = $('#to-station').val();
+            const cls = $('#class').val();
+            const passengers = parseInt($('#num-passengers').val());
+            const fare = calculateFare(from, to, cls, passengers);
+            const username = $('#username').val();
+            const bookingId = 'BOOK' + Math.floor(100000 + Math.random() * 900000);
+            const bookingDate = new Date().toLocaleString();
+
+            // Show payment screen
+            $('#reservation-form').hide();
+            $('#payment-screen').show();
+
+            // Simulate payment process with countdown
+            let seconds = 5;
+            const countdown = setInterval(() => {
+                $('#countdown').text(seconds);
+                if (seconds <= 0) {
+                    clearInterval(countdown);
+                    $('#payment-screen').hide();
+
+                    // Save booking to localStorage
+                    const bookingData = {
+                        bookingId,
+                        from,
+                        to,
+                        class: cls,
+                        passengers,
+                        fare,
+                        username,
+                        date: bookingDate,
+                        status: 'confirmed',
+                        trainType: 'express'
+                    };
+                    
+                    // Save to localStorage
+                    const bookings = JSON.parse(localStorage.getItem('trainBookings'));
+                    bookings.push(bookingData);
+                    localStorage.setItem('trainBookings', JSON.stringify(bookings));
+                    
+                    // Generate PDF ticket
+                    generateTicketPDF(bookingId, from, to, cls, passengers, fare, bookingDate);
+                    
+                    // Show confirmation
+                    $('#booking-id').text('Booking ID: ' + bookingId);
+                    $('#ticket-details').html(`
+                        <b>From:</b> ${from}<br>
+                        <b>To:</b> ${to}<br>
+                        <b>Class:</b> ${cls}<br>
+                        <b>Passengers:</b> ${passengers}<br>
+                        <b>Total Fare:</b> ₹${fare}<br>
+                        <b>Booking Date:</b> ${bookingDate}
+                    `);
+                    $('#confirmation-modal').show();
+                }
+                seconds--;
+            }, 1000);
+        });
+
+        // Generate PDF ticket
+        function generateTicketPDF(bookingId, from, to, cls, passengers, fare, date) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Add ticket content
+            doc.setFontSize(20);
+            doc.setTextColor(40, 40, 150);
+            doc.text("Express Train Ticket", 105, 20, { align: 'center' });
+            
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Booking ID: ${bookingId}`, 20, 40);
+            doc.text(`From: ${from}`, 20, 50);
+            doc.text(`To: ${to}`, 20, 60);
+            doc.text(`Class: ${cls}`, 20, 70);
+            doc.text(`Passengers: ${passengers}`, 20, 80);
+            doc.text(`Total Fare: ₹${fare}`, 20, 90);
+            doc.text(`Booking Date: ${date}`, 20, 100);
+            
+            // Add some styling
+            doc.setDrawColor(0, 0, 0);
+            doc.setLineWidth(0.5);
+            doc.line(15, 25, 195, 25);
+            
+            doc.setDrawColor(150, 150, 150);
+            doc.setLineWidth(0.2);
+            doc.line(15, 105, 195, 105);
+            
+            // Save the PDF
+            doc.save(`${bookingId}_ticket.pdf`);
+        }
+
+        // Event listeners for buttons
+        $('#book-another').on('click', function() {
+            location.reload();
+        });
+        
+        $('#view-bookings-btn, #view-bookings-confirm').on('click', function() {
+            // Redirect to the bookings page
+            window.location.href = 'mybooking.html';
+        });
+        
+        $('.go-home').on('click', function() {
+            // Redirect to home page
+            window.location.href = 'home.html';
+        });
+        
+        // Reset form validation on reset
+        $('button[type="reset"]').on('click', function() {
+            $('.error-message').hide();
+            $('#fare').val('');
+        });
+
+        // Add sample bookings if none exist (for demonstration)
+        function addSampleBookings() {
+            const existingBookings = JSON.parse(localStorage.getItem('trainBookings')) || [];
+            if (existingBookings.length === 0) {
+                const sampleBookings = [
+                    {
+                        bookingId: 'BOOK456123',
+                        from: 'Chennai Central',
+                        to: 'Coimbatore',
+                        class: '2AC',
+                        passengers: 2,
+                        fare: 3000,
+                        date: new Date().toLocaleString(),
+                        username: 'Guest',
+                        status: 'confirmed',
+                        trainType: 'express'
+                    },
+                    {
+                        bookingId: 'BOOK789012',
+                        from: 'Madurai',
+                        to: 'Chennai Central',
+                        class: 'Sleeper',
+                        passengers: 3,
+                        fare: 2250,
+                        date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toLocaleString(),
+                        username: 'Guest',
+                        status: 'confirmed',
+                        trainType: 'express'
+                    }
+                ];
+                localStorage.setItem('trainBookings', JSON.stringify(sampleBookings));
+            }
+        }
+        
+        // Add sample bookings for demonstration
+        addSampleBookings();
+    });
+    </script>
+</body>
+</html>

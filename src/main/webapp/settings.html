@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="website icon " type="png" href="logo_train-removebg-preview.png">
+  <title>Settings</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f2f2f2;
+    }
+    header {
+      background-color: #23405d;
+      color: white;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .section-title {
+      padding: 16px;
+      color: #0070c0;
+      font-size: 14px;
+      background-color: #f2f2f2;
+    }
+    .section {
+      background-color: #fff;
+      border-top: 1px solid #ddd;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-top: 1px solid #eee;
+    }
+    .item:first-child {
+      border-top: none;
+    }
+    .item-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .item-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .item-subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #4CAF50;
+    }
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+    .devil{
+      background-color: green;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header id="header">Settings</header>
+
+  <div class="section-title" id="personalTitle">Personal</div>
+  <div class="section">
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="languageTitle">Language</div>
+        <div class="item-subtitle" id="languageSubtitle">Choose your language</div>
+        <select id="languageSelect" onchange="changeLanguage()">
+            <option value="tamil">தமிழ்</option>
+            <option value="english">English</option>
+        </select>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="timeTitle">Time Settings</div>
+        <div class="item-subtitle" id="timeSubtitle">AM/PM format time</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="trainTitle">Are you inside train option</div>
+        <div class="item-subtitle" id="trainSubtitle">Suggest Are you inside train option</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section-title" id="spotTitle">Spot Settings</div>
+  <div class="section">
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="spotNotificationsTitle">Spot Notifications</div>
+        <div class="item-subtitle" id="spotNotificationsSubtitle">Your location information as a standing notification</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section-title" id="speedometerTitle">Speedometer Settings</div>
+  <div class="section">
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="speedometerTitleText">Speedometer (Beta)</div>
+        <div class="item-subtitle" id="speedometerSubtitle">Show Speedometer in GPS mode</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section-title" id="alarmTitle">Alarm Settings</div>
+  <div class="section">
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="alarmTitleText">Alarm tone</div>
+        <div class="item-subtitle" id="alarmSubtitle">Choose alarm tone <input type="file"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" id="aboutTitle">About</div>
+  <div class="section">
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="termsTitle">Terms of Use & Privacy Policy</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="openSourceTitle">Open source licenses</div>
+        <div class="item-subtitle" id="openSourceSubtitle">License details for open source software</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-text">
+        <div class="item-title" id="versionTitle"> Version 3.0</div>
+        <div class="item-subtitle" id="versionSubtitle">7.1.5.33976648</div>
+      </div>
+    </div>
+  </div>
+
+   
+
+  <script>
+    function changeLanguage() {
+      const selectedLanguage = document.getElementById("languageSelect").value;
+
+      if (selectedLanguage === "tamil") {
+        document.getElementById("header").textContent = "சட்டங்கள்";
+        document.getElementById("personalTitle").textContent = "தனிப்பட்டவை";
+        document.getElementById("languageTitle").textContent = "மொழி";
+        document.getElementById("languageSubtitle").textContent = "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்";
+        document.getElementById("timeTitle").textContent = "நேர அமைப்புகள்";
+        document.getElementById("timeSubtitle").textContent = "AM/PM வடிவ நேரம்";
+        document.getElementById("trainTitle").textContent = "நீங்கள் ரயிலில் உள்ளீர்களா";
+        document.getElementById("trainSubtitle").textContent = "ரயிலில் உள்ளீர்களா என்பதை பரிந்துரைக்கவும்";
+        document.getElementById("spotTitle").textContent = "ஸ்பாட் அமைப்புகள்";
+        document.getElementById("spotNotificationsTitle").textContent = "ஸ்பாட் அறிவிப்புகள்";
+        document.getElementById("spotNotificationsSubtitle").textContent = "உங்கள் இடம் தகவல் ஒரு நிறுத்த அறிவிப்பாக";
+        document.getElementById("speedometerTitleText").textContent = "வேகோமீட்டர் (பேட்டா)";
+        document.getElementById("speedometerSubtitle").textContent = "GPS முறையில் வேகோமீட்டரை காட்டவும்";
+        document.getElementById("alarmTitleText").textContent = "அலாரம் சிம்பு";
+        document.getElementById("alarmSubtitle").textContent = "அலாரம் சிம்பு தேர்வு";
+        document.getElementById("termsTitle").textContent = "பயன்பாட்டு விதிகள் மற்றும் தனியுரிமை கொள்கை";
+        document.getElementById("openSourceTitle").textContent = "திறந்த மூல உரிமங்கள்";
+        document.getElementById("openSourceSubtitle").textContent = "திறந்த மூல மென்பொருளுக்கான உரிமம் விவரங்கள்";
+        document.getElementById("versionTitle").textContent = "பதிப்பு 3.0";
+        document.getElementById("versionSubtitle").textContent = "7.1.5.33976648";
+      } else {
+        document.getElementById("header").textContent = "Settings";
+        document.getElementById("personalTitle").textContent = "Personal";
+        document.getElementById("languageTitle").textContent = "Language";
+        document.getElementById("languageSubtitle").textContent = "Choose your language";
+        document.getElementById("timeTitle").textContent = "Time Settings";
+        document.getElementById("timeSubtitle").textContent = "AM/PM format time";
+        document.getElementById("trainTitle").textContent = "Are you inside train option";
+        document.getElementById("trainSubtitle").textContent = "Suggest Are you inside train option";
+        document.getElementById("spotTitle").textContent = "Spot Settings";
+        document.getElementById("spotNotificationsTitle").textContent = "Spot Notifications";
+        document.getElementById("spotNotificationsSubtitle").textContent = "Your location information as a standing notification";
+        document.getElementById("speedometerTitleText").textContent = "Speedometer (Beta)";
+        document.getElementById("speedometerSubtitle").textContent = "Show Speedometer in GPS mode";
+        document.getElementById("alarmTitleText").textContent = "Alarm tone";
+        document.getElementById("alarmSubtitle").textContent = "Choose alarm tone";
+        document.getElementById("termsTitle").textContent = "Terms of Use & Privacy Policy";
+        document.getElementById("openSourceTitle").textContent = "Open source licenses";
+        document.getElementById("openSourceSubtitle").textContent = "License details for open source software";
+        document.getElementById("versionTitle").textContent = "Version 3.0";
+        document.getElementById("versionSubtitle").textContent = "7.1.5.33976648";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration</title>
+  <link rel="icon" type="image/png" href="logo_train-removebg-preview.png">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    body {
+      text-align: center;
+      background: url("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3e542269-8836-44b9-a2b7-a39844589af5/ddmc7cd-23b65440-67cf-4d34-9dd1-cfb5a27eed44.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzNlNTQyMjY5LTg4MzYtNDRiOS1hMmI3LWEzOTg0NDU4OWFmNVwvZGRtYzdjZC0yM2I2NTQ0MC02N2NmLTRkMzQtOWRkMS1jZmI1YTI3ZWVkNDQuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.I1w7AHohqkZanJJEtm_CsuJN3Bgx9z0XQTQP0OrIZVM") no-repeat center center/cover;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      width: 500px;
+      padding: 10px 20px;
+      padding-right:50px;
+      box-shadow:inset -5px -5px rgba(0, 0, 0, 0.2);
+      border-radius: 30px;
+      align-items: center;
+      margin: 60px auto;
+      background-color: rgba(52, 43, 83, 0.3);
+      color: white;
+    }
+
+    .form h1 {
+      font-size: 2rem;
+      border-bottom: 4px solid rgba(255, 255, 0, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      width: 80%;
+      margin: 10px 0;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: white;
+    }
+
+    .box {
+      padding: 12px 12px 12px 36px;
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(245, 244, 249, 0.2);
+      color: white;
+      font-size: 1rem;
+    }
+
+    .box2 {
+      padding: 12px 12px 12px 36px;
+      width: 110%;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.6);
+      color: black;
+      font-size: 1rem;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+
+    #submit {
+      padding: 10px 20px;
+      margin-top: 20px;
+      width: 50%;
+      background-color: #27ae60;
+      box-shadow: inset -1px -1px rgba(16, 1, 1, 0.605);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 1rem;
+    }
+
+    #submit:hover {
+      cursor: pointer;
+      background-color: #184a2c;
+    }
+
+    ::placeholder {
+      color: lightgray;
+      opacity: 1;
+    }
+    
+    .error-message {
+      color: #ff6b6b;
+      margin-top: 5px;
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<form class="form" method="POST" id="registrationForm">
+<h1>Train Ticket Booking</h1>
+    <h1>Register Your Account</h1>
+    
+    <div class="input-wrapper">
+        <i class="fas fa-user"></i>
+        <input type="text" id="name" name="name" class="box" placeholder="Full Name" required>
+        <div id="name-error" class="error-message"></div>
+    </div>
+
+    <div class="input-wrapper">
+        <i class="fas fa-calendar-alt"></i>
+        <input type="date" id="dob" class="box" name="dob" placeholder="Date of Birth" required>
+        <div id="dob-error" class="error-message"></div>
+    </div>
+
+    <div class="input-wrapper">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" name="email" class="box" placeholder="Email Address" required>
+        <div id="email-error" class="error-message"></div>
+    </div>
+
+    <div class="input-wrapper">
+        <i class="fas fa-phone"></i>
+        <input type="text" class="box" maxlength="10" id="mobile" name="mobile" placeholder="Mobile Number" required />
+        <div id="mobile-error" class="error-message"></div>
+    </div>
+
+    <div class="input-wrapper">
+        <i class="fas fa-venus-mars"></i>
+        <select id="gender" name="gender" class="box2" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Others">Others</option>
+        </select>
+        <div id="gender-error" class="error-message"></div>
+    </div>
+
+    <div class="input-wrapper">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" name="password" class="box" placeholder="Password" required>
+        <div id="password-error" class="error-message"></div>
+    </div>
+
+    <div class="input-wrapper">
+        <i class="fas fa-key"></i>
+        <input type="password" id="confirmPassword" name="confirmPassword" class="box" placeholder="Confirm Password" required>
+        <div id="confirm-password-error" class="error-message"></div>
+    </div>
+
+    <button type="submit" id="submit">Sign Up</button>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
+<script>
+  $(document).ready(function() {
+    // Initialize Toastr
+    toastr.options = {
+      closeButton: true,
+      progressBar: true,
+      positionClass: "toast-top-right",
+      timeOut: 5000
+    };
+
+    // Mobile number validation
+    $('#mobile').on('input', function() {
+      const mobile = $(this).val();
+      if (!/^\d{0,10}$/.test(mobile)) {
+        $(this).val(mobile.replace(/\D/g, ''));
+      }
+    });
+
+    $('#registrationForm').submit(function(event) {
+      event.preventDefault(); // Prevent form submission
+
+      // Reset error messages
+      $('.error-message').hide();
+
+      const name = $('#name').val().trim();
+      const dob = $('#dob').val();
+      const email = $('#email').val().trim();
+      const mobile = $('#mobile').val().trim();
+      const gender = $('#gender').val();
+      const password = $('#password').val();
+      const confirmPassword = $('#confirmPassword').val();
+
+      let isValid = true;
+
+      // Validate Name
+      if (name === '') {
+        $('#name-error').text('Please enter your name').show();
+        isValid = false;
+      }
+
+      // Validate Date of Birth
+      if (dob === '') {
+        $('#dob-error').text('Please select your date of birth').show();
+        isValid = false;
+      }
+
+      // Validate Email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email === '') {
+        $('#email-error').text('Please enter your email address').show();
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        $('#email-error').text('Please enter a valid email address').show();
+        isValid = false;
+      }
+
+      // Validate Mobile
+      const mobileRegex = /^\d{10}$/;
+      if (mobile === '') {
+        $('#mobile-error').text('Please enter your mobile number').show();
+        isValid = false;
+      } else if (!mobileRegex.test(mobile)) {
+        $('#mobile-error').text('Please enter a valid 10-digit mobile number').show();
+        isValid = false;
+      }
+
+      // Validate Gender
+      if (gender === '') {
+        $('#gender-error').text('Please select your gender').show();
+        isValid = false;
+      }
+
+      // Validate Password
+      if (password === '') {
+        $('#password-error').text('Please enter a password').show();
+        isValid = false;
+      } else if (password.length < 6) {
+        $('#password-error').text('Password must be at least 6 characters long').show();
+        isValid = false;
+      }
+
+      // Validate Confirm Password
+      if (confirmPassword === '') {
+        $('#confirm-password-error').text('Please confirm your password').show();
+        isValid = false;
+      } else if (password !== confirmPassword) {
+        $('#confirm-password-error').text('Passwords do not match').show();
+        isValid = false;
+      }
+
+      if (!isValid) {
+        return;
+      }
+
+      $.ajax({
+    	  url: 'RegisterServlet',
+    	  method: 'POST',
+    	  dataType: 'json',   // ✅ This ensures jQuery parses JSON for you
+    	  data: {
+    	    name: name,
+    	    dob: dob,
+    	    email: email,
+    	    mobile: mobile,
+    	    gender: gender,
+    	    password: password,
+    	    confirmPassword: confirmPassword
+    	  },
+    	  success: function(data) {   // ✅ data is already an object
+    	    if (data.success) {
+    	      toastr.success(data.message);
+    	      setTimeout(function() {
+    	        window.location.href = 'login.html';
+    	      }, 2000);
+    	    } else {
+    	      toastr.error(data.message);
+    	    }
+    	  },
+    	  error: function(xhr, status, error) {
+    	    console.error('AJAX error:', status, error);
+    	    toastr.error('An error occurred while processing your request: ' + error);
+    	  }
+    	});
+
+    });
+  });
+</script>
+
+</body>
+</html>
